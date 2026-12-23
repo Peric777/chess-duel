@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <meta name="description" content="Играй в шахматы с другом по ссылке. Бесплатные приватные комнаты.">
+  <title>Шахматы с другом</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101510;--panel:#1a211b;--panel2:#222b23;--line:#344036;--text:#f2f4ed;--muted:#a5b0a5;--green:#a4d65e;--green2:#779d3d;--light:#e8dfc9;--dark:#77916c;--danger:#e17b72;--gold:#e7c56d}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#2b392c 0,#101510 58%);color:var(--text);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700;transition:filter .15s,transform .15s}button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:not-allowed}
+    .wrap{width:min(1120px,100%);margin:0 auto;padding:24px 18px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--green);color:#182014;display:grid;place-items:center;font-size:27px}.brand h1{font-size:21px;line-height:1.15;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(0,680px) minmax(260px,1fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#1d261f,#171e18);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px #0005}.game-panel{padding:16px}.side-panel{padding:18px;display:grid;gap:16px}.playerbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 12px}.player{display:flex;align-items:center;gap:9px;min-width:0}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--panel2);font-size:18px}.pname{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pmeta{color:var(--muted);font-size:11px}.turntag{font-size:11px;color:#192316;background:var(--green);border-radius:999px;padding:5px 9px;font-weight:800}.board{width:100%;display:grid;grid-template-columns:repeat(8,1fr);border-radius:12px;overflow:hidden;aspect-ratio:1;box-shadow:0 10px 24px #0005;user-select:none;touch-action:manipulation}.square{position:relative;display:grid;place-items:center;padding:0;border-radius:0;aspect-ratio:1;color:#151a14;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(25px,5.4vw,62px);line-height:1}.square.light{background:var(--light)}.square.dark{background:var(--dark)}.square.selected{box-shadow:inset 0 0 0 5px #f0c84f}.square.last:before{content:"";position:absolute;inset:0;background:#f2d35c55;pointer-events:none}.piece.white{color:#fffdf2;text-shadow:0 2px 2px #20251c,1px 0 #34382f,-1px 0 #34382f,0 -1px #34382f}.piece.black{color:#171a16;text-shadow:0 1px 0 #fff8}.dot{position:absolute;width:25%;height:25%;border-radius:50%;background:#21321c77;pointer-events:none}.capture-ring{position:absolute;inset:5%;border:5px solid #25391c88;border-radius:50%;pointer-events:none}.coord{position:absolute;font:700 10px/1 ui-sans-serif,system-ui;opacity:.72}.rank{top:4px;left:5px}.file{bottom:4px;right:5px}.light .coord{color:#63745b}.dark .coord{color:#e9e3ce}
+    .status{display:flex;align-items:center;gap:10px;background:#111812;border:1px solid var(--line);border-radius:13px;padding:12px 13px}.status-dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}.status-dot.off{background:var(--danger)}.status-text{font-weight:750}.status-sub{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.primary{background:var(--green);color:#182014}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#522d2b;color:#ffe9e5;border:1px solid #754440}.section-title{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800}.invite{display:grid;gap:9px}.linkrow{display:flex;gap:7px}.linkrow input{width:100%;min-width:0;background:#111812;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:10px;font-size:12px}.linkrow button{padding:9px 12px}.hint{color:var(--muted);font-size:12px;margin:0}.players{display:grid;gap:9px}.playercard{display:flex;align-items:center;justify-content:space-between;padding:11px;background:#111812;border:1px solid var(--line);border-radius:12px}.seat{display:flex;gap:9px;align-items:center}.seaticon{font-size:22px;width:28px;text-align:center}.online{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:5px}.offline{background:#738075}.history{max-height:230px;overflow:auto;background:#111812;border:1px solid var(--line);border-radius:12px;padding:9px}.move-row{display:grid;grid-template-columns:28px 1fr 1fr;gap:8px;padding:6px 5px;border-bottom:1px solid #29322b;font-size:13px}.move-row:last-child{border:0}.move-no{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:8px}.foot{color:#7f8d80;text-align:center;font-size:11px;padding-top:20px}
+    .overlay{position:fixed;inset:0;background:#080b08dd;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;z-index:5}.dialog{width:min(440px,100%);background:#1b241d;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 80px #0009}.dialog h2{margin:0 0 7px;font-size:24px}.dialog p{margin:0 0 18px;color:var(--muted);font-size:14px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#111812;color:var(--text);outline:none}.field input:focus{border-color:var(--green)}.dialog-actions{display:flex;gap:9px;flex-wrap:wrap}.dialog-actions button{flex:1}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f2f5eb;color:#182014;padding:10px 15px;border-radius:999px;font-weight:750;font-size:13px;box-shadow:0 8px 26px #0007;z-index:10;max-width:calc(100% - 24px);text-align:center}.modal-hidden{display:none!important}.promotion{display:flex;gap:8px;margin-top:12px}.promotion button{flex:1;font-size:25px;padding:9px 4px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.side-panel{grid-template-columns:1fr 1fr}.side-panel>.invite{grid-column:1/-1}.side-panel>.history-wrap{grid-column:1/-1}}
+    @media(max-width:520px){.wrap{padding:15px 10px 26px}.game-panel{padding:9px}.side-panel{grid-template-columns:1fr;padding:13px}.side-panel>.invite,.side-panel>.history-wrap{grid-column:auto}.brand h1{font-size:18px}.pill{font-size:10px}.square{font-size:clamp(23px,9vw,44px)}.status{padding:10px}.actions button{flex:1}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">♞</div><div><h1>Шахматы с другом</h1><p>Своя партия. Два компьютера. Одна доска.</p></div></div>
+      <div class="pill">● Онлайн-мультиплеер</div>
+    </header>
+
+    <section class="layout" id="gameLayout" hidden>
+      <div class="panel game-panel">
+        <div class="playerbar"><div class="player"><div class="avatar">♟</div><div><div class="pname" id="blackName">Ожидаем игрока…</div><div class="pmeta" id="blackMeta">Чёрные · сверху</div></div></div><div class="turntag" id="blackTurn" hidden>ХОД</div></div>
+        <div class="board" id="board" aria-label="Шахматная доска"></div>
+        <div class="playerbar" style="padding:12px 2px 2px"><div class="player"><div class="avatar">♙</div><div><div class="pname" id="whiteName">Ожидаем игрока…</div><div class="pmeta" id="whiteMeta">Белые · снизу</div></div></div><div class="turntag" id="whiteTurn" hidden>ХОД</div></div>
+        <div class="status"><span class="status-dot" id="statusDot"></span><span class="status-text" id="statusText">Подключаемся…</span><span class="status-sub" id="connectionText">Соединение…</span></div>
+        <div class="actions">
+          <button class="secondary" id="undoHint" disabled title="В сетевой игре отмена ходов отключена">История ходов</button>
+          <button class="secondary" id="drawBtn">Предложить ничью</button>
+          <button class="danger" id="resignBtn">Сдаться</button>
+          <button class="primary" id="rematchBtn" hidden>Новая партия</button>
+        </div>
+        <div id="promotion" class="promotion" hidden></div>
+      </div>
+      <aside class="panel side-panel">
+        <div class="invite"><div class="section-title">Пригласить друга</div><div class="linkrow"><input id="inviteLink" readonly><button class="primary" id="copyBtn">Копировать</button></div><p class="hint">Отправь другу эту ссылку. Он займёт место чёрных автоматически.</p></div>
+        <div class="players"><div class="section-title">Игроки</div><div class="playercard"><div class="seat"><span class="seaticon">♔</span><span>Белые</span></div><span id="whiteOnline" class="hint">Ожидание</span></div><div class="playercard"><div class="seat"><span class="seaticon">♚</span><span>Чёрные</span></div><span id="blackOnline" class="hint">Ожидание</span></div></div>
+        <div class="history-wrap"><div class="section-title" style="margin-bottom:9px">Ходы</div><div class="history" id="history"><div class="empty">Пока ходов нет.</div></div></div>
+      </aside>
+    </section>
+    <div class="foot">Шахматы с другом · Комнаты приватные по ссылке · Ходы проверяются сервером</div>
+  </main>
+
+  <div class="overlay" id="entryOverlay">
+    <div class="dialog">
+      <h2 id="entryTitle">Создай свою игру</h2>
+      <p id="entryDescription">Создай комнату и отправь ссылку другу. Он подключится со своего компьютера.</p>
+      <div class="field"><label for="nameInput">ТВОЁ ИМЯ</label><input id="nameInput" maxlength="20" placeholder="Например, Вася" autocomplete="nickname"></div>
+      <div class="dialog-actions"><button class="primary" id="joinBtn">Создать комнату</button><button class="secondary" id="backBtn" hidden>Назад</button></div>
+      <p class="hint" id="entryHint" style="margin-top:13px">Белые ходят первыми. Друг автоматически получит чёрные фигуры.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast modal-hidden" role="status"></div>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    let roomId = (params.get('room') || '').toUpperCase();
+    let ws = null;
+    let myColor = 'spectator';
+    let state = null;
+    let selected = null;
+    let legalMoves = [];
+    let pendingPromotion = null;
+    let lastMove = null;
+    let toastTimer = null;
+    const glyphs = { K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙', k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟' };
+    const files = 'abcdefgh';
+    const ranks = '87654321';
+
+    function getPlayerId(){
+      let id = localStorage.getItem('chess-duel-player-id');
+      if(!id){ id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`).replace(/[^a-zA-Z0-9_-]/g,''); localStorage.setItem('chess-duel-player-id',id); }
+      return id;
+    }
+    function toast(message){
+      $('toast').textContent = message;
+      $('toast').classList.remove('modal-hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>$('toast').classList.add('modal-hidden'),2600);
+    }
+    function send(data){ if(ws && ws.readyState===WebSocket.OPEN) ws.send(JSON.stringify(data)); }
+    function escapeHtml(s){ return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function parseFenBoard(fen){
+      const rows = fen.split(' ')[0].split('/');
+      const board = [];
+      for(const row of rows){
+        const line=[];
+        for(const ch of row){ if(/[1-8]/.test(ch)){ for(let n=0;n<Number(ch);n++)line.push(null); } else line.push(ch); }
+        board.push(line);
+      }
+      return board;
+    }
+    function pieceSide(piece){ return !piece ? null : piece===piece.toUpperCase()?'w':'b'; }
+    function renderBoard(){
+      if(!state)return;
+      const board = parseFenBoard(state.fen);
+      const targets = new Set(legalMoves.map(m=>m.to));
+      const last = lastMove ? [lastMove.from,lastMove.to] : [];
+      const html=[];
+      for(let r=0;r<8;r++) for(let c=0;c<8;c++){
+        const square = files[c]+ranks[r];
+        const piece = board[r][c];
+        const classes = ['square',((r+c)%2===0?'light':'dark')];
+        if(selected===square)classes.push('selected');
+        if(last.includes(square))classes.push('last');
+        const coordRank = c===0 ? `<span class="coord rank">${ranks[r]}</span>` : '';
+        const coordFile = r===7 ? `<span class="coord file">${files[c]}</span>` : '';
+        const pieceHtml = piece ? `<span class="piece ${pieceSide(piece)==='w'?'white':'black'}">${glyphs[piece]}</span>` : '';
+        const mark = targets.has(square) ? (piece ? '<span class="capture-ring"></span>' : '<span class="dot"></span>') : '';
+        html.push(`<button type="button" class="${classes.join(' ')}" data-square="${square}" aria-label="${square}${piece?' '+piece:''}">${coordRank}${coordFile}${pieceHtml}${mark}</button>`);
+      }
+      $('board').innerHTML=html.join('');
+      $('board').querySelectorAll('[data-square]').forEach(button=>button.addEventListener('click',()=>onSquare(button.dataset.square)));
+      $('whiteTurn').hidden = !(state.turn==='w' && state.status.type==='playing');
+      $('blackTurn').hidden = !(state.turn==='b' && state.status.type==='playing');
+    }
+    function renderHistory(){
+      const moves=state?.history||[];
+      if(!moves.length){$('history').innerHTML='<div class="empty">Пока ходов нет.</div>';return;}
+      let rows='';
+      for(let i=0;i<moves.length;i+=2){
+        rows += `<div class="move-row"><span class="move-no">${Math.floor(i/2)+1}.</span><span>${escapeHtml(moves[i]||'')}</span><span>${escapeHtml(moves[i+1]||'')}</span></div>`;
+      }
+      $('history').innerHTML=rows;
+      $('history').scrollTop=$('history').scrollHeight;
+    }
+    function renderState(){
+      if(!state)return;
+      $('whiteName').textContent=state.players.w?.name||'Ожидаем игрока…';
+      $('blackName').textContent=state.players.b?.name||'Ожидаем игрока…';
+      $('whiteOnline').innerHTML=state.players.w?.online?'<span class="online"></span>В сети':'<span class="online offline"></span>Не в сети';
+      $('blackOnline').innerHTML=state.players.b?.online?'<span class="online"></span>В сети':'<span class="online offline"></span>Не в сети';
+      const yourTurn = state.turn===myColor && state.status.type==='playing';
+      $('statusText').textContent=state.status.text;
+      $('statusDot').classList.toggle('off',!state.players.w?.online||!state.players.b?.online);
+      $('connectionText').textContent=myColor==='spectator'?'Наблюдатель':yourTurn?'Твой ход':state.status.type==='playing'?'Ход соперника':'Партия завершена';
+      $('drawBtn').disabled=state.status.type!=='playing'||myColor==='spectator'||!!state.drawOffer;
+      $('resignBtn').disabled=state.status.type!=='playing'||myColor==='spectator';
+      $('rematchBtn').hidden=state.status.type==='playing'||myColor==='spectator';
+      $('rematchBtn').textContent=state.rematchOffer ? (state.rematchOffer===myColor?'Ожидаем ответ…':'Принять реванш') : 'Предложить реванш';
+      $('rematchBtn').disabled=!!state.rematchOffer&&state.rematchOffer===myColor;
+      if(state.drawOffer && state.drawOffer!==myColor){
+        $('drawBtn').disabled=false;$('drawBtn').textContent='Принять ничью';
+      }else{$('drawBtn').textContent=state.drawOffer?'Ничья предложена':'Предложить ничью';}
+      if(state.rematchOffer && state.rematchOffer!==myColor)$('rematchBtn').textContent='Принять реванш';
+      if(state.drawOffer && state.drawOffer===myColor)$('statusText').textContent+=' · Предложена ничья';
+      if(state.rematchOffer && state.rematchOffer===myColor)$('statusText').textContent+=' · Ожидаем реванш';
+      renderBoard();renderHistory();
+    }
+    function connect(){
+      const protocol=location.protocol==='https:'?'wss:':'ws:';
+      const name=localStorage.getItem('chess-duel-name')||'Игрок';
+      const url=`${protocol}//${location.host}/ws/${encodeURIComponent(roomId)}?playerId=${encodeURIComponent(getPlayerId())}&name=${encodeURIComponent(name)}`;
+      ws=new WebSocket(url);
+      $('connectionText').textContent='Подключение…';
+      ws.addEventListener('open',()=>{$('connectionText').textContent='Подключено';$('statusDot').classList.remove('off');});
+      ws.addEventListener('message',event=>{
+        let msg;try{msg=JSON.parse(event.data)}catch{return;}
+        if(msg.type==='error'){toast(msg.message);return;}
+        if(msg.type==='legal'){
+          if(msg.square===selected){legalMoves=msg.moves||[];renderBoard();}
+          return;
+        }
+        if(msg.type==='state'){
+          const previous=state;
+          state=msg;
+          if(msg.yourColor)myColor=msg.yourColor;
+          if(previous && previous.history.length<msg.history.length){
+            const notation=msg.history[msg.history.length-1];
+            toast(`${msg.turn==='b'?'Белые':'Чёрные'}: ${notation}`);
+          }
+          lastMove=msg.lastMove||null;
+          if(previous && previous.fen!==msg.fen){selected=null;legalMoves=[];pendingPromotion=null;}
+          $('entryOverlay').classList.add('modal-hidden');
+          $('gameLayout').hidden=false;
+          renderState();
+          if(msg.drawOffer && msg.drawOffer!==myColor && (!previous||previous.drawOffer!==msg.drawOffer)){
+            if(confirm('Соперник предлагает ничью. Принять?'))send({type:'respondDraw',accept:true});else send({type:'respondDraw',accept:false});
+          }
+          if(msg.rematchOffer && msg.rematchOffer!==myColor && (!previous||previous.rematchOffer!==msg.rematchOffer)){
+            if(confirm('Соперник предлагает начать новую партию. Согласен?'))send({type:'respondRematch',accept:true});else send({type:'respondRematch',accept:false});
+          }
+          return;
+        }
+      });
+      ws.addEventListener('close',()=>{
+        $('connectionText').textContent='Соединение потеряно';$('statusDot').classList.add('off');
+        setTimeout(()=>{if(roomId)connect();},1800);
+      });
+      ws.addEventListener('error',()=>{$('connectionText').textContent='Ошибка соединения';});
+    }
+    function onSquare(square){
+      if(!state||state.status.type!=='playing'||myColor!==state.turn||pendingPromotion)return;
+      const board=parseFenBoard(state.fen);
+      const r=ranks.indexOf(square[1]),c=files.indexOf(square[0]),piece=board[r][c];
+      if(selected){
+        const choices=legalMoves.filter(m=>m.to===square);
+        if(choices.length){
+          if(choices.length>1){showPromotion(choices);return;}
+          send({type:'move',from:choices[0].from,to:choices[0].to});selected=null;legalMoves=[];renderBoard();return;
+        }
+      }
+      if(piece && pieceSide(piece)===myColor){selected=square;legalMoves=[];renderBoard();send({type:'legal',square});return;}
+      selected=null;legalMoves=[];renderBoard();
+    }
+    function showPromotion(choices){
+      pendingPromotion=choices;
+      const map={q:'♛',r:'♜',b:'♝',n:'♞'};
+      $('promotion').innerHTML=choices.map(m=>`<button data-promotion="${m.promotion}" aria-label="${m.promotion}">${map[m.promotion]}</button>`).join('');
+      $('promotion').hidden=false;
+      $('promotion').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+        const chosen=choices.find(m=>m.promotion===button.dataset.promotion);
+        send({type:'move',from:chosen.from,to:chosen.to,promotion:chosen.promotion});
+        pendingPromotion=null;$('promotion').hidden=true;selected=null;legalMoves=[];renderBoard();
+      }));
+    }
+    async function join(){
+      const name=$('nameInput').value.trim().slice(0,20)||'Игрок';
+      localStorage.setItem('chess-duel-name',name);
+      $('joinBtn').disabled=true;$('joinBtn').textContent='Подключаем…';
+      try{
+        if(!roomId){
+          const response=await fetch('/api/rooms',{method:'POST'});
+          if(!response.ok)throw new Error('Не удалось создать комнату');
+          const data=await response.json();roomId=data.roomId;
+          history.replaceState({},'',`/?room=${roomId}`);
+        }else{
+          const response=await fetch(`/api/rooms/${encodeURIComponent(roomId)}`);
+          if(!response.ok){const data=await response.json();throw new Error(data.error||'Комната не найдена');}
+        }
+        $('inviteLink').value=location.href;
+        connect();
+      }catch(error){toast(error.message||'Ошибка подключения');$('joinBtn').disabled=false;$('joinBtn').textContent=roomId?'Войти в игру':'Создать комнату';}
+    }
+    $('joinBtn').addEventListener('click',join);
+    $('nameInput').addEventListener('keydown',event=>{if(event.key==='Enter')join();});
+    $('copyBtn').addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText($('inviteLink').value);toast('Ссылка скопирована! Отправляй другу.');}
+      catch{ $('inviteLink').select();document.execCommand('copy');toast('Ссылка скопирована!'); }
+    });
+    $('drawBtn').addEventListener('click',()=>{
+      if(state?.drawOffer&&state.drawOffer!==myColor)send({type:'respondDraw',accept:true});else send({type:'offerDraw'});
+    });
+    $('resignBtn').addEventListener('click',()=>{if(confirm('Точно сдаться?'))send({type:'resign'});});
+    $('rematchBtn').addEventListener('click',()=>{
+      if(state?.rematchOffer&&state.rematchOffer!==myColor)send({type:'respondRematch',accept:true});else send({type:'offerRematch'});
+    });
+    $('undoHint').addEventListener('click',()=>toast('В онлайн-партии отмена ходов отключена, чтобы оба игрока оставались синхронизированы.'));
+
+    if(roomId){
+      $('entryTitle').textContent='Войти в партию';
+      $('entryDescription').textContent=`Комната ${roomId}. Введи имя и подключайся к другу.`;
+      $('joinBtn').textContent='Войти в игру';
+      $('entryHint').textContent='Если ты создал комнату на этом устройстве, открой эту ссылку в том же браузере.';
+    }
+  </script>
+</body>
+</html>
